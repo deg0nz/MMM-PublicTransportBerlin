@@ -10,7 +10,8 @@
     },
     "stationName": {
       "type": "string",
-      "description": "Optional display name for the station"
+      "default": "",
+      "description": "Optional display name for the station header; the fetched name is used when empty"
     },
     "stationId": {
       "type": "string",

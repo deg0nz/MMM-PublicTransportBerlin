@@ -32,6 +32,7 @@ Module.register("MMM-PublicTransportBerlin", {
   defaults: {
     name: "MMM-PublicTransportBerlin",  // The name of this module
     hidden: false,                      // Hide this module?
+    stationName: "",                    // Override the station name in the header
     stationId: "900160003",             // The ID of the station
     directionStationId: "",             // The stationId of the next station in which direction departures should be shown
     ignoredLines: [],                   // Which lines should be ignored? (comma-separated list of line names)
@@ -129,9 +130,11 @@ Module.register("MMM-PublicTransportBerlin", {
 
   getHeading () {
     const heading = document.createElement("header");
-    heading.innerHTML = this.stationName;
+    const stationName = String(this.config.stationName || "").trim();
+    heading.textContent = stationName || this.stationName;
     if (typeof this.directionDescriptor !== "undefined" && this.directionDescriptor !== "all directions" && this.config.showDirection) {
-      heading.innerHTML += `<br />(${this.translate("TOWARD")} ${this.directionDescriptor})`;
+      heading.appendChild(document.createElement("br"));
+      heading.append(`(${this.translate("TOWARD")} ${this.directionDescriptor})`);
     }
 
     return heading;
