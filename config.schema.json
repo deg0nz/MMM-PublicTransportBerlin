@@ -50,6 +50,12 @@
       "default": true,
       "description": "Use marquee text for long direction names"
     },
+    "replaceInDirections": {
+      "type": "object",
+      "default": {},
+      "additionalProperties": { "type": "string" },
+      "description": "String replacements applied to directions before filtering and rendering"
+    },
     "travelTimeToStation": {
       "type": "integer",
       "minimum": 0,

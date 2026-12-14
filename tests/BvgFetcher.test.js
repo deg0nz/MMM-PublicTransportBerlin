@@ -115,6 +115,20 @@ describe("BvgFetcher processData excludeDirections", () => {
     assert.equal(result.departuresArray[0].direction, "Airport");
   });
 
+  it("filters on directions after applying replacements", () => {
+    const fetcher = createFetcher({
+      excludeDirections: ["Central Station"],
+      replaceInDirections: { Central: "Central Station" }
+    });
+    const data = {
+      departures: [createRow({ direction: "Central" })]
+    };
+
+    const result = fetcher.processData(data);
+
+    assert.equal(result.departuresArray.length, 0);
+  });
+
   it("still applies ignoredLines together with excludeDirections", () => {
     const fetcher = createFetcher({
       ignoredLines: ["U5"],

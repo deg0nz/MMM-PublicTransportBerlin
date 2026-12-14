@@ -38,6 +38,7 @@ Module.register("MMM-PublicTransportBerlin", {
     excludeDirections: [],              // Which directions should be ignored? (comma-separated list of directions)
     excludedTransportationTypes: "",    // Which transportation types should not be shown on the mirror? (comma-separated list of types) possible values: bus,tram,suburban,subway,ferry
     marqueeLongDirections: true,        // Use Marquee effect for long station names?
+    replaceInDirections: {},            // String replacements applied to displayed directions
     travelTimeToStation: 10,            // How long do you need to walk/bike to the next Station?
     interval: 120000,                   // How often should the table be updated in ms?
     maxStaleMinutes: 5,                 // How long old departures may be shown after a fetch error?
@@ -72,6 +73,12 @@ Module.register("MMM-PublicTransportBerlin", {
     this.config.maxStaleMinutes = Number.isFinite(this.config.maxStaleMinutes)
       ? Math.max(0, Math.floor(this.config.maxStaleMinutes))
       : 5;
+    const hasDirectionReplacements = this.config.replaceInDirections !== null &&
+      typeof this.config.replaceInDirections === "object" &&
+      !Array.isArray(this.config.replaceInDirections);
+    this.config.replaceInDirections = hasDirectionReplacements
+      ? this.config.replaceInDirections
+      : {};
 
     // If the stationId is not a string, we'll print a warning
     if (typeof this.config.stationId === "number") {
@@ -418,24 +425,19 @@ Module.register("MMM-PublicTransportBerlin", {
     row.appendChild(lineCell);
 
     const directionCell = document.createElement("td");
-    directionCell.className = `directionCell ${
+    directionCell.className = `ptb-direction-cell${
       this.config.useBrightScheme ? " bright" : ""
     }`;
 
     const direction = this.trimDirectionString(currentDeparture.direction);
 
-    if (
-      this.config.marqueeLongDirections &&
-      direction.length >= 26
-    ) {
-      directionCell.className = `ptb-direction-cell ptb-marquee${
-        this.config.useBrightScheme ? " bright" : ""
-      }`;
+    if (this.config.marqueeLongDirections && direction.length >= 26) {
+      directionCell.classList.add("ptb-marquee");
       const directionSpan = document.createElement("span");
-      directionSpan.innerHTML = direction;
+      directionSpan.textContent = direction;
       directionCell.appendChild(directionSpan);
     } else {
-      directionCell.innerHTML = direction;
+      directionCell.textContent = direction;
     }
 
     row.appendChild(directionCell);

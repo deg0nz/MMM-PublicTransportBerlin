@@ -38,6 +38,9 @@
 
 .ptb-direction-cell {
   max-width: 22ch;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .ptb-error-cell {
