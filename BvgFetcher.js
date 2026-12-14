@@ -8,8 +8,8 @@ module.exports = class BvgFetcher {
   }
 
   async init () {
-    const {createClient} = await import("hafas-client");
-    const {profile} = await import("hafas-client/p/bvg/index.js");
+    const { createClient } = await import("hafas-client");
+    const { profile } = await import("hafas-client/p/bvg/index.js");
     this.hafasClient = createClient(
       profile,
       `MMM-PublicTransportBerlin v${pJson.version}`
@@ -92,10 +92,15 @@ module.exports = class BvgFetcher {
       // Log.debug only prints when logLevel includes "DEBUG"
       BvgFetcher.printDeparture(row);
 
+      const shortenedDirection = this.config.shortenStationNames
+        ? shortenStationName(row.direction)
+        : row.direction;
+      const direction = this.applyDirectionReplacements(shortenedDirection);
+
       if (
         !this.config.excludedTransportationTypes.includes(row.line.product) &&
         !this.config.ignoredLines.includes(row.line.name) &&
-        !this.config.excludeDirections.includes(row.direction)
+        !this.config.excludeDirections.includes(direction)
       ) {
         const current = {
           when: row.when || row.plannedWhen,
@@ -104,9 +109,7 @@ module.exports = class BvgFetcher {
           name: row.line.name,
           nr: row.line.nr,
           type: row.line.product,
-          direction: this.config.shortenStationNames
-            ? shortenStationName(row.direction)
-            : row.direction
+          direction
         };
 
         departuresData.departuresArray.push(current);
@@ -115,6 +118,22 @@ module.exports = class BvgFetcher {
 
     departuresData.departuresArray.sort(BvgFetcher.compareTimes);
     return departuresData;
+  }
+
+  applyDirectionReplacements (direction) {
+    const replacements = this.config.replaceInDirections;
+    if (!replacements || typeof replacements !== "object" || Array.isArray(replacements)) {
+      return direction;
+    }
+
+    let result = String(direction || "");
+    for (const [search, replacement] of Object.entries(replacements)) {
+      if (search.length > 0) {
+        result = result.split(search).join(String(replacement ?? ""));
+      }
+    }
+
+    return result;
   }
 
   static compareTimes (a, b) {

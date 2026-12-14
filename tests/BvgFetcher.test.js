@@ -1,5 +1,5 @@
 const assert = require("node:assert/strict");
-const {after, describe, it, mock} = require("node:test");
+const { after, describe, it, mock } = require("node:test");
 const Module = require("node:module");
 
 const loggerMock = {
@@ -26,7 +26,7 @@ after(() => {
 
 const BvgFetcher = require("../BvgFetcher");
 
-globalThis.config = {logLevel: "INFO"};
+globalThis.config = { logLevel: "INFO" };
 
 function createRow (overrides = {}) {
   return {
@@ -61,10 +61,10 @@ function createFetcher (configOverrides = {}) {
 
 describe("BvgFetcher processData excludeDirections", () => {
   it("filters out departures with excluded directions", () => {
-    const fetcher = createFetcher({excludeDirections: ["Central Station"]});
+    const fetcher = createFetcher({ excludeDirections: ["Central Station"] });
     const data = {
       departures: [
-        createRow({direction: "Central Station"}),
+        createRow({ direction: "Central Station" }),
         createRow({
           direction: "Airport",
           line: {
@@ -83,10 +83,10 @@ describe("BvgFetcher processData excludeDirections", () => {
   });
 
   it("keeps all departures when excludeDirections is empty", () => {
-    const fetcher = createFetcher({excludeDirections: []});
+    const fetcher = createFetcher({ excludeDirections: [] });
     const data = {
       departures: [
-        createRow({direction: "Central Station"}),
+        createRow({ direction: "Central Station" }),
         createRow({
           direction: "Airport",
           line: {
@@ -104,15 +104,29 @@ describe("BvgFetcher processData excludeDirections", () => {
   });
 
   it("matches directions case-sensitively", () => {
-    const fetcher = createFetcher({excludeDirections: ["airport"]});
+    const fetcher = createFetcher({ excludeDirections: ["airport"] });
     const data = {
-      departures: [createRow({direction: "Airport"})]
+      departures: [createRow({ direction: "Airport" })]
     };
 
     const result = fetcher.processData(data);
 
     assert.equal(result.departuresArray.length, 1);
     assert.equal(result.departuresArray[0].direction, "Airport");
+  });
+
+  it("filters on directions after applying replacements", () => {
+    const fetcher = createFetcher({
+      excludeDirections: ["Central Station"],
+      replaceInDirections: { Central: "Central Station" }
+    });
+    const data = {
+      departures: [createRow({ direction: "Central" })]
+    };
+
+    const result = fetcher.processData(data);
+
+    assert.equal(result.departuresArray.length, 0);
   });
 
   it("still applies ignoredLines together with excludeDirections", () => {
@@ -159,7 +173,7 @@ describe("BvgFetcher processData excludeDirections", () => {
 
 describe("BvgFetcher processData filters", () => {
   it("filters out excluded transportation types", () => {
-    const fetcher = createFetcher({excludedTransportationTypes: ["bus"]});
+    const fetcher = createFetcher({ excludedTransportationTypes: ["bus"] });
     const data = {
       departures: [
         createRow({
@@ -187,7 +201,7 @@ describe("BvgFetcher processData filters", () => {
   });
 
   it("filters out ignored lines", () => {
-    const fetcher = createFetcher({ignoredLines: ["M10"]});
+    const fetcher = createFetcher({ ignoredLines: ["M10"] });
     const data = {
       departures: [
         createRow({
@@ -220,7 +234,7 @@ describe("BvgFetcher processData ordering", () => {
     const fetcher = createFetcher();
     const data = {
       departures: [
-        createRow({when: "2026-05-13T10:30:00.000Z"}),
+        createRow({ when: "2026-05-13T10:30:00.000Z" }),
         createRow({
           when: "2026-05-13T10:10:00.000Z",
           line: {
@@ -289,7 +303,7 @@ describe("BvgFetcher processData field mapping", () => {
   });
 
   it("returns fetcher identifier in result payload", () => {
-    const fetcher = createFetcher({identifier: "module_1"});
+    const fetcher = createFetcher({ identifier: "module_1" });
     const data = {
       departures: [createRow()]
     };
@@ -303,8 +317,8 @@ describe("BvgFetcher processData field mapping", () => {
 describe("BvgFetcher compareTimes", () => {
   it("returns -1 when first departure is earlier", () => {
     const result = BvgFetcher.compareTimes(
-      {when: "2026-05-13T10:00:00.000Z"},
-      {when: "2026-05-13T10:05:00.000Z"}
+      { when: "2026-05-13T10:00:00.000Z" },
+      { when: "2026-05-13T10:05:00.000Z" }
     );
 
     assert.equal(result, -1);
@@ -312,8 +326,8 @@ describe("BvgFetcher compareTimes", () => {
 
   it("returns 1 when first departure is later", () => {
     const result = BvgFetcher.compareTimes(
-      {when: "2026-05-13T10:10:00.000Z"},
-      {when: "2026-05-13T10:05:00.000Z"}
+      { when: "2026-05-13T10:10:00.000Z" },
+      { when: "2026-05-13T10:05:00.000Z" }
     );
 
     assert.equal(result, 1);
@@ -321,8 +335,8 @@ describe("BvgFetcher compareTimes", () => {
 
   it("returns 0 when times are equal", () => {
     const result = BvgFetcher.compareTimes(
-      {when: "2026-05-13T10:05:00.000Z"},
-      {when: "2026-05-13T10:05:00.000Z"}
+      { when: "2026-05-13T10:05:00.000Z" },
+      { when: "2026-05-13T10:05:00.000Z" }
     );
 
     assert.equal(result, 0);
@@ -341,7 +355,7 @@ describe("BvgFetcher fetchDepartures option building", () => {
     fetcher.hafasClient = {
       departures: (_stationId, options) => {
         capturedOptions = options;
-        return Promise.resolve({departures: []});
+        return Promise.resolve({ departures: [] });
       }
     };
     fetcher.processData = () => ({
@@ -366,7 +380,7 @@ describe("BvgFetcher fetchDepartures option building", () => {
     fetcher.hafasClient = {
       departures: (_stationId, options) => {
         capturedOptions = options;
-        return Promise.resolve({departures: []});
+        return Promise.resolve({ departures: [] });
       }
     };
     fetcher.processData = () => ({

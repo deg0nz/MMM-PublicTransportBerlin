@@ -2,6 +2,26 @@
 
 All notable changes to this project will be documented in this file. See [commit-and-tag-version](https://github.com/absolute-version/commit-and-tag-version) for commit guidelines.
 
+## [2.3.0](https://github.com/deg0nz/MMM-PublicTransportBerlin/compare/v2.2.2...v2.3.0) (2026-12-14)
+
+### Added
+
+* **config:** add module config schema ([62fe20d](https://github.com/deg0nz/MMM-PublicTransportBerlin/commit/62fe20deeeffa664cdf283f6aa03804644ffcfd2))
+* customize displayed directions ([41dcb81](https://github.com/deg0nz/MMM-PublicTransportBerlin/commit/41dcb81f801fd6f8a050d65e44ace3e07ed1471d))
+
+### Fixed
+
+* honor custom station and direction names ([29a9c30](https://github.com/deg0nz/MMM-PublicTransportBerlin/commit/29a9c302a2cb399095dff38f4e15fb626b7d8071))
+
+### Chores
+
+* update devDependencies ([abfdc41](https://github.com/deg0nz/MMM-PublicTransportBerlin/commit/abfdc41e118550e51ef4d7ae5503b300ccf4b847))
+
+### Code Refactoring
+
+* apply new linter rules ([beaa995](https://github.com/deg0nz/MMM-PublicTransportBerlin/commit/beaa9951834f53ea41b9b2d668aa137f7ac4f840))
+* simplify getDom error rendering ([d6fdc1e](https://github.com/deg0nz/MMM-PublicTransportBerlin/commit/d6fdc1e7c50387c0a17728b4595cbf1d5507e226))
+
 ## [2.2.2](https://github.com/deg0nz/MMM-PublicTransportBerlin/compare/v2.2.1...v2.2.2) (2026-09-26)
 
 ### Fixed

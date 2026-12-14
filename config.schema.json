@@ -1,0 +1,160 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": ["stationId"],
+  "properties": {
+    "name": {
+      "type": "string",
+      "default": "MMM-PublicTransportBerlin",
+      "description": "Module instance name used in logs"
+    },
+    "stationName": {
+      "type": "string",
+      "default": "",
+      "description": "Optional display name for the station header; the fetched name is used when empty"
+    },
+    "stationId": {
+      "type": "string",
+      "minLength": 1,
+      "default": "900160003",
+      "description": "BVG/VBB station ID"
+    },
+    "directionStationId": {
+      "type": "string",
+      "default": "",
+      "description": "Next station ID used to filter departures by direction"
+    },
+    "hidden": {
+      "type": "boolean",
+      "default": false,
+      "description": "Hide the module"
+    },
+    "ignoredLines": {
+      "type": "array",
+      "default": [],
+      "items": { "type": "string" },
+      "description": "Line names that should be ignored"
+    },
+    "excludeDirections": {
+      "type": "array",
+      "default": [],
+      "items": { "type": "string" },
+      "description": "Destination directions that should be ignored"
+    },
+    "excludedTransportationTypes": {
+      "type": "string",
+      "default": "",
+      "description": "Comma-separated transportation types to exclude"
+    },
+    "marqueeLongDirections": {
+      "type": "boolean",
+      "default": true,
+      "description": "Use marquee text for long direction names"
+    },
+    "replaceInDirections": {
+      "type": "object",
+      "default": {},
+      "additionalProperties": { "type": "string" },
+      "description": "String replacements applied to directions before filtering and rendering"
+    },
+    "travelTimeToStation": {
+      "type": "integer",
+      "minimum": 0,
+      "default": 10,
+      "description": "Walking or biking time to the station in minutes"
+    },
+    "interval": {
+      "type": "integer",
+      "minimum": 30000,
+      "default": 120000,
+      "description": "Departure refresh interval in milliseconds"
+    },
+    "maxStaleMinutes": {
+      "type": "integer",
+      "minimum": 0,
+      "default": 5,
+      "description": "How long successful departures remain visible after a fetch error"
+    },
+    "departureMinutes": {
+      "type": "integer",
+      "minimum": 1,
+      "default": 30,
+      "description": "Future departure window in minutes"
+    },
+    "showColoredLineSymbols": {
+      "type": "boolean",
+      "default": true,
+      "description": "Show colored line symbols"
+    },
+    "useColorForRealtimeInfo": {
+      "type": "boolean",
+      "default": true,
+      "description": "Use colors for delay and realtime information"
+    },
+    "useBrightScheme": {
+      "type": "boolean",
+      "default": false,
+      "description": "Use the bright table color scheme"
+    },
+    "showTableHeaders": {
+      "type": "boolean",
+      "default": true,
+      "description": "Show table headers"
+    },
+    "showTableHeadersAsSymbols": {
+      "type": "boolean",
+      "default": true,
+      "description": "Show table headers as symbols instead of text"
+    },
+    "maxUnreachableDepartures": {
+      "type": "integer",
+      "minimum": 0,
+      "default": 3,
+      "description": "Maximum number of unreachable departures to show"
+    },
+    "maxReachableDepartures": {
+      "type": "integer",
+      "minimum": 0,
+      "default": 7,
+      "description": "Maximum number of reachable departures to show"
+    },
+    "fadeUnreachableDepartures": {
+      "type": "boolean",
+      "default": true,
+      "description": "Fade unreachable departures"
+    },
+    "fadeReachableDepartures": {
+      "type": "boolean",
+      "default": true,
+      "description": "Fade reachable departures"
+    },
+    "fadePointForReachableDepartures": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1,
+      "default": 0.25,
+      "description": "Point at which reachable departures begin fading"
+    },
+    "excludeDelayFromTimeLabel": {
+      "type": "boolean",
+      "default": false,
+      "description": "Hide delay information in displayed departure times"
+    },
+    "showDirection": {
+      "type": "boolean",
+      "default": true,
+      "description": "Show the direction in a directed module header"
+    },
+    "animationSpeed": {
+      "type": "integer",
+      "minimum": 0,
+      "default": 3000,
+      "description": "DOM update animation speed in milliseconds"
+    },
+    "shortenStationNames": {
+      "type": "boolean",
+      "default": true,
+      "description": "Shorten station and direction names"
+    }
+  }
+}

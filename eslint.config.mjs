@@ -1,14 +1,14 @@
 import css from "@eslint/css";
-import {defineConfig} from "eslint/config";
+import { defineConfig } from "eslint/config";
 import globals from "globals";
-import {flatConfigs as importX} from "eslint-plugin-import-x";
+import { flatConfigs as importX } from "eslint-plugin-import-x";
 import js from "@eslint/js";
 import json from "@eslint/json";
 import markdown from "@eslint/markdown";
 import stylistic from "@stylistic/eslint-plugin";
 
 export default defineConfig([
-  {files: ["**/*.css"], plugins: {css}, language: "css/css", extends: ["css/recommended"], rules: {"css/no-invalid-properties": "off"}},
+  { files: ["**/*.css"], plugins: { css }, language: "css/css", extends: ["css/recommended"], rules: { "css/no-invalid-properties": "off" } },
   {
     files: ["**/*.js"],
     languageOptions: {
@@ -19,17 +19,14 @@ export default defineConfig([
         config: "readonly"
       }
     },
-    plugins: {js},
+    plugins: { js },
     extends: [importX.recommended, "js/all", stylistic.configs.all],
     rules: {
-      "@stylistic/array-element-newline": ["error", "consistent"],
       "@stylistic/dot-location": ["error", "property"],
-      "@stylistic/function-call-argument-newline": ["error", "consistent"],
-      "@stylistic/function-paren-newline": ["error", "consistent"],
       "@stylistic/indent": ["error", 2],
       "@stylistic/multiline-comment-style": "off",
       "@stylistic/multiline-ternary": ["error", "always-multiline"],
-      "@stylistic/no-multi-spaces": ["error", {ignoreEOLComments: true}],
+      "@stylistic/no-multi-spaces": ["error", { ignoreEOLComments: true }],
       "@stylistic/padded-blocks": ["error", "never"],
       "@stylistic/quote-props": ["error", "as-needed"],
       "capitalized-comments": "off",
@@ -61,24 +58,23 @@ export default defineConfig([
       },
       sourceType: "module"
     },
-    plugins: {js},
+    plugins: { js },
     extends: [importX.recommended, "js/all", stylistic.configs.all],
     rules: {
       "@stylistic/array-element-newline": ["error", "consistent"],
       "@stylistic/function-call-argument-newline": ["error", "consistent"],
       "@stylistic/function-paren-newline": "off",
       "@stylistic/indent": ["error", 2],
-      "@stylistic/object-property-newline": ["error", {allowAllPropertiesOnSameLine: true}],
       "@stylistic/padded-blocks": ["error", "never"],
       "@stylistic/quote-props": ["error", "as-needed"],
       "func-style": "off",
-      "import-x/no-unresolved": ["error", {ignore: ["eslint/config"]}],
+      "import-x/no-unresolved": ["error", { ignore: ["eslint/config"] }],
       "no-magic-numbers": "off",
       "one-var": ["error", "never"],
-      "prefer-destructuring": ["error", {array: false, object: true}],
+      "prefer-destructuring": ["error", { array: false, object: true }],
       "sort-keys": "off"
     }
   },
-  {files: ["**/*.json"], ignores: ["package-lock.json"], plugins: {json}, extends: ["json/recommended"], language: "json/json"},
-  {files: ["**/*.md"], plugins: {markdown}, language: "markdown/gfm", extends: ["markdown/recommended"]}
+  { files: ["**/*.json"], ignores: ["package-lock.json"], plugins: { json }, extends: ["json/recommended"], language: "json/json" },
+  { files: ["**/*.md"], plugins: { markdown }, language: "markdown/gfm", extends: ["markdown/recommended"] }
 ]);
