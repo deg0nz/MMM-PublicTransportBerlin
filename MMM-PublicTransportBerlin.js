@@ -130,6 +130,16 @@ Module.register("MMM-PublicTransportBerlin", {
     return heading;
   },
 
+  getErrorContent () {
+    const errorContent = document.createElement("div");
+    errorContent.innerHTML = `${this.translate(
+      "FETCHER_ERROR"
+    )}: ${JSON.stringify(this.error.hafasMessage)}<br>`;
+    errorContent.innerHTML += this.translate("NO_VBBDATA_ERROR_HINT");
+    errorContent.className = "small light dimmed ptb-error-cell";
+    return errorContent;
+  },
+
   getDom () {
     const wrapper = document.createElement("div");
     wrapper.className = "ptb-wrapper";
@@ -159,13 +169,7 @@ Module.register("MMM-PublicTransportBerlin", {
 
       // Keep useful data visible during a short-lived fetch failure.
       if (hasError && !canShowStaleData) {
-        const errorContent = document.createElement("div");
-        errorContent.innerHTML = `${this.translate(
-          "FETCHER_ERROR"
-        )}: ${JSON.stringify(this.error.hafasMessage)}<br>`;
-        errorContent.innerHTML += this.translate("NO_VBBDATA_ERROR_HINT");
-        errorContent.className = "small light dimmed ptb-error-cell";
-        wrapper.appendChild(errorContent);
+        wrapper.appendChild(this.getErrorContent());
       } else {
         // The table
         const table = document.createElement("table");
@@ -238,13 +242,7 @@ Module.register("MMM-PublicTransportBerlin", {
         }
 
         if (hasError) {
-          const errorContent = document.createElement("div");
-          errorContent.innerHTML = `${this.translate(
-            "FETCHER_ERROR"
-          )}: ${JSON.stringify(this.error.hafasMessage)}<br>`;
-          errorContent.innerHTML += this.translate("NO_VBBDATA_ERROR_HINT");
-          errorContent.className = "small light dimmed ptb-error-cell";
-          wrapper.appendChild(errorContent);
+          wrapper.appendChild(this.getErrorContent());
         }
       }
     }
