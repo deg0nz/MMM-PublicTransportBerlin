@@ -8,8 +8,8 @@ module.exports = class BvgFetcher {
   }
 
   async init () {
-    const {createClient} = await import("hafas-client");
-    const {profile} = await import("hafas-client/p/bvg/index.js");
+    const { createClient } = await import("hafas-client");
+    const { profile } = await import("hafas-client/p/bvg/index.js");
     this.hafasClient = createClient(
       profile,
       `MMM-PublicTransportBerlin v${pJson.version}`

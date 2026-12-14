@@ -1,6 +1,6 @@
 /* eslint-disable no-console */
 import * as readline from "node:readline";
-import {createClient} from "hafas-client";
+import { createClient } from "hafas-client";
 import process from "node:process";
 
 let profileName = "";
@@ -73,8 +73,7 @@ function query (profile) {
       } catch (error) {
         console.error(error);
       }
-    }
-    );
+    });
   }
 }
 
@@ -87,7 +86,7 @@ if (process.argv.length === 3) {
 }
 
 async function importProfile () {
-  const {profile} = await import(`hafas-client/p/${profileName}/index.js`);
+  const { profile } = await import(`hafas-client/p/${profileName}/index.js`);
 
   Object.keys(profile.products).forEach((key) => {
     const productMapKey = profile.products[key].id;
